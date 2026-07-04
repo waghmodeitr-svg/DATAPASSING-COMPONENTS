@@ -1,0 +1,49 @@
+<div class="phonebook-container">
+  <h2>My Phonebook</h2>
+
+  <!-- Add/Edit Contact Form -->
+  <form (ngSubmit)="onSubmit()" class="add-contact-form">
+    <div class="form-group">
+      <input type="text" [(ngModel)]="newName" name="name" placeholder="Name" required>
+    </div>
+    <div class="form-group">
+      <input type="tel" [(ngModel)]="newPhone" name="phone" placeholder="Phone Number" required>
+    </div>
+    <div class="form-group">
+      <input type="email" [(ngModel)]="newEmail" name="email" placeholder="Email (Optional)">
+    </div>
+    
+    <div class="form-actions">
+      <!-- Dynamic button text based on edit mode -->
+      <button type="submit" [disabled]="!newName || !newPhone" class="btn-primary">
+        {{ editingContactId ? 'Update Contact' : 'Add Contact' }}
+      </button>
+      
+      <!-- Show cancel button only when editing -->
+      @if (editingContactId) {
+        <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancel</button>
+      }
+    </div>
+  </form>
+
+  <!-- Contact List -->
+  <div class="contact-list">
+    @for (contact of contacts(); track contact.id) {
+      <div class="contact-card">
+        <div class="contact-info">
+          <h3>{{ contact.name }}</h3>
+          <p>📞 {{ contact.phoneNumber }}</p>
+          @if (contact.email) {
+            <p>✉️ {{ contact.email }}</p>
+          }
+        </div>
+        <div class="card-actions">
+          <button class="edit-btn" (click)="editContact(contact)">Edit</button>
+          <button class="delete-btn" (click)="deleteContact(contact.id)">Delete</button>
+        </div>
+      </div>
+    } @empty {
+      <p class="empty-state">No contacts found. Add one above!</p>
+    }
+  </div>
+</div>
